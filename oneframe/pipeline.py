@@ -97,6 +97,7 @@ def step_visuals(job: Path, script: dict, audio: list[dict]) -> tuple[list[dict]
             visuals[i] = {"type": "text", "heading": v["heading"], "bullets": v.get("bullets", [])}
             continue
         clip = job / "clips" / f"scene_{i + 1:02}.mp4"
+        credit_file = job / "raw" / f"scene_{i + 1:02}.credit.txt"
         if not clip.exists():
             raw = job / "raw" / f"scene_{i + 1:02}.mp4"
             got = stock.download(v["query"], raw, dur, used_ids)
@@ -105,7 +106,10 @@ def step_visuals(job: Path, script: dict, audio: list[dict]) -> tuple[list[dict]
                 visuals[i] = {"type": "text", "heading": scene["narration"][:70], "bullets": []}
                 continue
             credits.append(got["credit"])
+            credit_file.write_text(got["credit"], encoding="utf-8")  # sobrevive à retomada do job
             media.fit_clip(raw, clip, dur, CFG.width, CFG.height, CFG.fps)
+        elif credit_file.exists():
+            credits.append(credit_file.read_text(encoding="utf-8").strip())
         visuals[i] = {"type": "video", "src": f"clips/{clip.name}"}
         print(f"[stock] cena {i + 1}: {v['query']}")
 
