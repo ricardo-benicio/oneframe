@@ -1,0 +1,9 @@
+diffusers>=0.35.0
+transformers>=4.49.0
+accelerate>=1.1.0
+ftfy
+imageio
+imageio-ffmpeg
+sentencepiece
+fastapi
+uvicorn[standard]
