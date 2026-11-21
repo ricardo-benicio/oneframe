@@ -117,6 +117,7 @@ output/<job>/   script.json, audio/, clips/, captions.srt, props.json, final.mp4
 
 ## Documentação
 
+- [Guia de primeira execução](docs/primeira-execucao.md)
 - [Visão e modelo OaaS](docs/visao.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Decisões técnicas](docs/decisoes.md)

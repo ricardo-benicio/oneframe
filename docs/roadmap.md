@@ -1,6 +1,9 @@
 # Roadmap
 
 ## Agora (validar o pipeline)
+
+Passo a passo em [primeira-execucao.md](primeira-execucao.md).
+
 - [ ] Instalar dependências locais (Python, Node, FFmpeg, espeak-ng) e preencher o `.env`
 - [ ] Subir o `gpu_server` num pod RTX 4090 e rodar `gpu-test` para medir o custo por clipe
 - [ ] Gerar o primeiro vídeo com notas próprias, revisar e subir como privado
