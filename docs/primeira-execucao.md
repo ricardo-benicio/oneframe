@@ -95,6 +95,8 @@ O que torna o vídeo seu são as notas: opinião, experiência e dados próprios
 python -m oneframe script "Seu tema" --minutes 3 --notes notas.md
 ```
 
+Há um modelo preenchido em [`examples/notas-carro-ia.md`](../examples/notas-carro-ia.md) (tema carro + IA): copie, troque os `[PREENCHER ...]` por experiência e dados seus e apague o bloco de instruções do topo.
+
 Comece com **3 minutos**: é mais barato de refazer. Isso cria `output/<job>/script.json` e imprime os tokens usados.
 
 **Pronto quando:** o comando termina com "N cenas" e o `script.json` existe. Erros comuns:
