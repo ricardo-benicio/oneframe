@@ -1,4 +1,4 @@
-"""Pipeline inteiro com serviços externos simulados (voz, Whisper, Pexels) e GPU indisponível.
+"""Pipeline inteiro com serviços externos simulados (voz, Whisper, Pixabay) e GPU indisponível.
 
 Roda de verdade: FFmpeg, Remotion (Chrome headless) e loudnorm. Valida a montagem, não a qualidade
 da voz/legendas, que dependem de modelos do Hugging Face.
@@ -52,7 +52,7 @@ def test_make_end_to_end(tmp_path, monkeypatch):
 
     def fake_download(query, out_path, min_seconds=0, used=None):
         make_video(out_path, 5.0)
-        return {"path": out_path, "credit": f"Autor Teste — https://pexels.example/{query.replace(' ', '-')}"}
+        return {"path": out_path, "credit": f"Autor Teste — https://pixabay.example/{query.replace(' ', '-')}"}
 
     monkeypatch.setattr(tts, "synthesize", fake_tts)
     monkeypatch.setattr(captions, "words", fake_words)

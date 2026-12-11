@@ -24,5 +24,5 @@ Confira sempre a página oficial de políticas do YouTube antes de decidir: as r
 
 ## Limitações conhecidas
 
-Ainda **não testados ponta a ponta**: OpenRouter, Kokoro, Whisper (download do Hugging Face), Pexels, Wan real e upload no YouTube.
+Ainda **não testados ponta a ponta**: OpenRouter, Kokoro, Whisper (download do Hugging Face), Pixabay, Wan real e upload no YouTube.
 Pendências: conferir o nome exato do modelo no OpenRouter, medir o tempo por clipe no Wan com `gpu-test`, e validar os campos de legendas e `containsSyntheticMedia` no upload.

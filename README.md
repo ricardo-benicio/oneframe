@@ -11,7 +11,7 @@ tema + suas notas
   → OpenRouter (script.json: narração + visual de cada cena)
   → Kokoro (voz por cena, local)
   → faster-whisper (legendas palavra a palavra + captions.srt)
-  → visuais: texto animado (Remotion) | stock Pexels | clipe IA (Wan 2.2 na GPU alugada)
+  → visuais: texto animado (Remotion) | stock Pixabay | clipe IA (Wan 2.2 na GPU alugada)
   → Remotion render → FFmpeg loudnorm (-14 LUFS) → final.mp4 + metadata.json
   → você assiste e revisa → upload (privado por padrão)
 ```
@@ -34,7 +34,7 @@ cp .env.example .env    # preencha as chaves
 
 Chaves no `.env`:
 - `OPENROUTER_API_KEY`: https://openrouter.ai/keys. Em `OPENROUTER_MODEL`, use o nome exato que aparece em https://openrouter.ai/models.
-- `PEXELS_API_KEY`: gratuita em https://www.pexels.com/api/
+- `PIXABAY_API_KEY`: gratuita em https://pixabay.com/api/docs/ (logado)
 - `GPU_SERVER_URL` e `GPU_SERVER_TOKEN`: veja a seção 2.
 
 Na primeira execução, o Kokoro (~330 MB) e o Whisper `small` (~500 MB) são baixados do Hugging Face.
@@ -92,7 +92,7 @@ e cole o conteúdo de `props.json` no painel de props.
 | Item | Custo |
 |---|---|
 | Roteiro (OpenRouter) | centavos, depende do modelo; o terminal mostra os tokens usados |
-| Voz, legendas, render, stock | US$ 0 (local / Pexels) |
+| Voz, legendas, render, stock | US$ 0 (local / Pixabay) |
 | Clipes de IA | tempo de GPU × ~US$ 0,34/h (RTX 4090 Community). `MAX_AI_SCENES` limita a quantidade |
 
 ## 5. Para não ser desmonetizado (política de "conteúdo inautêntico")
@@ -102,7 +102,7 @@ O pipeline foi desenhado para você continuar sendo o autor:
 - **Revise o `script.json`** antes de produzir (fatos, números, tom).
 - **Upload privado por padrão**: assista antes de publicar.
 - Clipes de IA recebem o selo "AI-generated" e o upload marca `containsSyntheticMedia` quando houver clipes de IA.
-- Créditos da Pexels entram na descrição automaticamente.
+- Créditos do Pixabay entram na descrição automaticamente.
 - Use apenas música com licença (Biblioteca de áudio do YouTube, por exemplo).
 
 ## Estrutura

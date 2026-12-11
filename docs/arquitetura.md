@@ -5,7 +5,7 @@ tema + notas
   → llm.py          roteiro via OpenRouter (script.json: narração + visual de cada cena)
   → tts.py          Kokoro-82M, local (CPU), 1 WAV por cena
   → captions.py     faster-whisper, legendas palavra a palavra + captions.srt
-  → stock.py        Pexels (créditos entram na descrição)
+  → stock.py        Pixabay (créditos entram na descrição)
   → gpu_client.py   cenas de IA no servidor Wan 2.2 (gpu_server/)
   → media.py        FFmpeg: ajuste de clipe, desaceleração de clipe de IA, loudnorm -14 LUFS
   → render.py       Remotion (props.json + pasta do job como public dir)

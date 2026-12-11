@@ -41,7 +41,7 @@ def step_voice(job: Path, script: dict) -> list[dict]:
     for i, scene in enumerate(script["scenes"], 1):
         wav = job / "audio" / f"scene_{i:02}.wav"
         dur = media.duration(wav) if wav.exists() else tts.synthesize(scene["narration"], wav)
-        out.append({"audio": f"audio/{wav.name}", "duration": round(dur, 3)})
+        out.append({"audio": f"audio/{wav.name}", "duration": round(dur, 3), "text": scene["narration"]})
         print(f"[voz] cena {i}: {dur:.1f} s")
     return out
 
@@ -49,7 +49,8 @@ def step_voice(job: Path, script: dict) -> list[dict]:
 def step_captions(job: Path, audio: list[dict]) -> list[list[dict]]:
     all_lines, srt_lines, offset = [], [], 0.0
     for a in audio:
-        lines = captions.group_lines(captions.words(job / a["audio"]))
+        # Texto do roteiro + tempos do Whisper: o Whisper erra números e siglas.
+        lines = captions.group_lines(captions.align(a["text"], captions.words(job / a["audio"]), a["duration"]))
         all_lines.append(lines)
         for line in lines:
             srt_lines.append({
@@ -167,7 +168,7 @@ def make(topic: str, minutes: float = 5.0, notes: str = "", job: Path | None = N
     meta = {
         "title": script["title"],
         "description": script["description"]
-        + ("\n\nStock footage: Pexels\n" + "\n".join(f"• {c}" for c in credits) if credits else ""),
+        + ("\n\nStock footage: Pixabay\n" + "\n".join(f"• {c}" for c in credits) if credits else ""),
         "tags": script["tags"][:15],
         "contains_ai_video": used_ai,
         "language": CFG.language,

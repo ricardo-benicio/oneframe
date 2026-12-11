@@ -4,5 +4,6 @@ numpy
 soundfile
 kokoro>=0.9.4
 faster-whisper>=1.1
+av<17  # faster-whisper 1.2.x usa av.open(metadata_errors=...), removido em versões novas
 google-api-python-client>=2.140
 google-auth-oauthlib>=1.2

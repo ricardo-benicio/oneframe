@@ -2,7 +2,7 @@
 
 Objetivo: sair do zero e ter **um vídeo seu, revisado e enviado como privado ao YouTube**, validando cada serviço externo no caminho. Faça na ordem. Cada etapa tem um critério de "pronto" para você não avançar com algo quebrado.
 
-> O pipeline foi testado com serviços simulados (CI: compilação, typecheck, 18 testes rápidos e 2 de render real). **OpenRouter, Kokoro, Whisper, Pexels, Wan e upload ainda não foram exercitados de verdade.** É isso que este guia faz.
+> O pipeline foi testado com serviços simulados (CI: compilação, typecheck, 21 testes rápidos e 2 de render real). **OpenRouter, Kokoro, Whisper, Pixabay, Wan e upload ainda não foram exercitados de verdade.** É isso que este guia faz.
 
 Tempo estimado: a primeira execução baixa cerca de 330 MB (Kokoro) e 500 MB (Whisper `small`), então reserve internet e disco.
 
@@ -13,7 +13,7 @@ Tempo estimado: a primeira execução baixa cerca de 330 MB (Kokoro) e 500 MB (W
 | Para quê | Onde | Obrigatório? |
 |---|---|---|
 | Roteiro | Chave em https://openrouter.ai/keys (e crédito na conta) | sim |
-| Stock | Chave gratuita em https://www.pexels.com/api/ | sim |
+| Stock | Chave gratuita em https://pixabay.com/api/docs/ (logado) | sim |
 | Upload | Projeto no Google Cloud com a **YouTube Data API v3** ativada e credencial OAuth do tipo **Desktop app** (`client_secret.json`) | só na etapa 7 |
 | Cenas de IA | Conta na RunPod (ou Vast.ai) com crédito | opcional, etapa 6 |
 
@@ -57,7 +57,7 @@ Preencha no mínimo:
 ```ini
 OPENROUTER_API_KEY=...
 OPENROUTER_MODEL=...          # nome EXATO de https://openrouter.ai/models
-PEXELS_API_KEY=...
+PIXABAY_API_KEY=...
 VIDEO_LANGUAGE=en             # en (CPM maior) ou pt
 ```
 
@@ -75,7 +75,7 @@ pytest -m "not slow"      # ~3 s, sem rede
 pytest -m slow            # render real: precisa de Chrome (ou REMOTION_BROWSER) e leva ~1 min
 ```
 
-**Pronto quando:** 18 testes rápidos e 2 de render passam. Se o `slow` falhar aqui, o problema é seu ambiente (Chrome, FFmpeg ou `npm ci`), não um serviço externo. Resolva agora.
+**Pronto quando:** 21 testes rápidos e 2 de render passam. Se o `slow` falhar aqui, o problema é seu ambiente (Chrome, FFmpeg ou `npm ci`), não um serviço externo. Resolva agora.
 
 ---
 
@@ -177,7 +177,7 @@ e cole o conteúdo de `props.json` no painel de props.
 |---|---|
 | Kokoro falha em pt / erro de espeak | instale o `espeak-ng` |
 | Download do Kokoro ou Whisper falha | sem acesso ao Hugging Face; verifique rede e proxy |
-| Pexels 401 ou "nada para…" | chave errada, ou busca abstrata demais: troque a `query` no `script.json` |
+| Pixabay 400/401 ou "nada para…" | chave errada, ou busca abstrata demais: troque a `query` no `script.json` |
 | Remotion não baixa o Chrome | defina `REMOTION_BROWSER` |
 | GPU 401 | token diferente no pod e no `.env` |
 | GPU "out of memory" | mantenha `WAN_CPU_OFFLOAD=1` |
@@ -194,7 +194,7 @@ ffmpeg -ss 5 -i output/<job>/final.mp4 -frames:v 1 frame_5s.png     # repita em 
 Confira:
 - vídeo **h264 1920×1080** e áudio **aac**; duração igual à soma das cenas em `props.json`;
 - **assista ao vídeo inteiro**: tela preta, legenda fora de sincronia, texto cortado, stock sem relação com a fala;
-- `metadata.json`: título, descrição com os créditos da Pexels e `contains_ai_video` correto (`true` só se houve clipe de IA de verdade).
+- `metadata.json`: título, descrição com os créditos do Pixabay e `contains_ai_video` correto (`true` só se houve clipe de IA de verdade).
 
 ---
 
@@ -221,11 +221,11 @@ Só mude para `unlisted` ou `public` (`--privacy`) **depois** de assistir ao ví
 
 ## Checklist final
 
-- [ ] `pytest` passa (18 rápidos + 2 de render)
+- [ ] `pytest` passa (21 rápidos + 2 de render)
 - [ ] `OPENROUTER_MODEL` confirmado e roteiro gerado com as suas notas
 - [ ] Roteiro revisado (fatos, gancho, ponto de vista)
 - [ ] `final.mp4` verificado com `ffprobe` e assistido inteiro
-- [ ] Créditos da Pexels e `contains_ai_video` corretos no `metadata.json`
+- [ ] Créditos do Pixabay e `contains_ai_video` corretos no `metadata.json`
 - [ ] Upload privado conferido no YouTube Studio
 - [ ] **Pod da GPU parado** (se usou)
 - [ ] Anotado: tokens do roteiro e segundos de GPU por clipe, para calcular o custo por vídeo

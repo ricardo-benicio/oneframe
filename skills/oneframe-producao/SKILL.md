@@ -57,7 +57,7 @@ O `make --job` reaproveita tudo o que já existe. Para refazer uma cena:
 | "O modelo não devolveu JSON" | rode de novo ou use um modelo mais forte; em último caso, escreva o `script.json` pela skill de roteiro |
 | Kokoro falha em pt / erro de espeak | instale `espeak-ng` |
 | Download do Kokoro ou do Whisper falha | sem acesso ao Hugging Face; verifique rede/proxy |
-| Pexels 401 / "nada para…" | chave errada / busca abstrata demais: troque a `query` no `script.json` |
+| Pixabay 400/401 / "nada para…" | chave errada / busca abstrata demais: troque a `query` no `script.json` |
 | Remotion não baixa o Chrome | defina `REMOTION_BROWSER` com um Chrome/Chromium instalado |
 | `Rode npm install dentro de remotion/` | dependências do Node não instaladas |
 | GPU 401 | `GPU_SERVER_TOKEN` diferente no pod e no `.env` |

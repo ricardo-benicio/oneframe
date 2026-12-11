@@ -43,7 +43,7 @@ Se o usuário passou notas em texto, salve em `notas.md` e use `--notes`, ou inc
    - `ai` só quando nenhum stock mostraria a ideia, respeitando `MAX_AI_SCENES` (padrão 3). Cada cena de IA custa tempo de GPU.
    - Prompts de IA descrevem câmera, luz, sujeito e movimento, sem texto na imagem e sem pessoas reais ou marcas.
 6. **Ritmo.** Nenhuma cena passa de cerca de 4 frases. Alterne os tipos de visual.
-7. **Título e descrição.** Título específico e sem clickbait enganoso. A descrição resume o vídeo e pode incluir as fontes. Os créditos da Pexels são adicionados automaticamente depois.
+7. **Título e descrição.** Título específico e sem clickbait enganoso. A descrição resume o vídeo e pode incluir as fontes. Os créditos do Pixabay são adicionados automaticamente depois.
 
 ## Revisar ou editar um roteiro existente
 

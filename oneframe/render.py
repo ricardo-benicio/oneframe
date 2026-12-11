@@ -17,6 +17,8 @@ def render(job_dir: Path, props: dict, out_name: str = "render.mp4") -> Path:
     if not (CFG.remotion_dir / "node_modules").exists():
         raise RuntimeError("Rode `npm install` dentro da pasta remotion/ primeiro.")
 
+    # O Remotion roda com cwd=remotion/: caminhos relativos ao projeto não existem lá.
+    job_dir = Path(job_dir).resolve()
     props_path = job_dir / "props.json"
     props_path.write_text(json.dumps(props, ensure_ascii=False, indent=2), encoding="utf-8")
     out = job_dir / out_name

@@ -17,7 +17,7 @@ PAUSE_SECONDS = 0.35  # respiro no fim de cada cena
 def _pipeline():
     from kokoro import KPipeline
 
-    return KPipeline(lang_code=CFG.kokoro_lang_code, repo_id="hexgrad/Kokoro-82M")
+    return KPipeline(lang_code=CFG.kokoro_lang_code, repo_id="hexgrad/Kokoro-82M", device=CFG.kokoro_device)
 
 
 def synthesize(text: str, out_path: Path) -> float:

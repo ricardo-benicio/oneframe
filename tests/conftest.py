@@ -15,7 +15,7 @@ os.environ.update(
     VIDEO_LANGUAGE="en",
     MAX_AI_SCENES="1",
     OPENROUTER_API_KEY="",
-    PEXELS_API_KEY="",
+    PIXABAY_API_KEY="",
     GPU_SERVER_URL="",
     GPU_SERVER_TOKEN="",
 )

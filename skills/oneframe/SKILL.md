@@ -48,7 +48,7 @@ Confira nesta ordem e corrija o que faltar:
 1. Python 3.10–3.12, `pip install -r requirements.txt` (de preferência num venv).
 2. `ffmpeg` e `ffprobe` no PATH; `espeak-ng` instalado (o Kokoro precisa dele para pt-BR).
 3. Node 18+ e `npm install` dentro de `remotion/`.
-4. Chaves no `.env`: `OPENROUTER_API_KEY` e `OPENROUTER_MODEL` (o nome exato vem de openrouter.ai/models) e `PEXELS_API_KEY`. `GPU_SERVER_URL` e `GPU_SERVER_TOKEN` são opcionais: sem GPU, as cenas de IA viram stock.
+4. Chaves no `.env`: `OPENROUTER_API_KEY` e `OPENROUTER_MODEL` (o nome exato vem de openrouter.ai/models) e `PIXABAY_API_KEY`. `GPU_SERVER_URL` e `GPU_SERVER_TOKEN` são opcionais: sem GPU, as cenas de IA viram stock.
 5. Upload: `client_secret.json` (OAuth do tipo "Desktop app", com a YouTube Data API v3 ativada no Google Cloud) na raiz do projeto.
 6. Se o download do Chrome pelo Remotion for bloqueado, defina `REMOTION_BROWSER` com o caminho de um Chrome ou Chromium instalado.
 
@@ -58,4 +58,4 @@ Confira nesta ordem e corrija o que faltar:
 - **Custos visíveis.** Respeite `MAX_AI_SCENES`. Ao terminar, informe os tokens (o pipeline imprime) e os segundos de GPU por clipe. Lembre de **parar o pod** quando a GPU não for mais usada.
 - **Segredos.** Não mostre `.env`, `client_secret.json` nem `.youtube_token.json` e não os coloque em commits.
 - **Fatos.** Não invente números, citações ou estudos. A skill de roteiro verifica afirmações factuais.
-- **Música e imagens.** Use só material com licença (Pexels, Biblioteca de áudio do YouTube ou arquivos do próprio usuário).
+- **Música e imagens.** Use só material com licença (Pixabay, Biblioteca de áudio do YouTube ou arquivos do próprio usuário).

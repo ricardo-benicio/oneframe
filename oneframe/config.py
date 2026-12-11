@@ -25,13 +25,14 @@ class Config:
     language: str = _get("VIDEO_LANGUAGE", "en")  # en | pt
     kokoro_voice: str = _get("KOKORO_VOICE", "")  # vazio = padrão do idioma
     kokoro_speed: float = float(_get("KOKORO_SPEED", "1.0"))
+    kokoro_device: str = _get("KOKORO_DEVICE", "cpu")  # cpu | cuda (GPUs antigas quebram no cuDNN)
 
     # Legendas
     whisper_model: str = _get("WHISPER_MODEL", "small")
     whisper_device: str = _get("WHISPER_DEVICE", "cpu")
 
     # Stock
-    pexels_key: str = _get("PEXELS_API_KEY")
+    pixabay_key: str = _get("PIXABAY_API_KEY")
 
     # GPU alugada (servidor gpu_server/server.py)
     gpu_url: str = _get("GPU_SERVER_URL").rstrip("/")
